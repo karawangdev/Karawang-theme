@@ -44,6 +44,15 @@ Instead of generic *Dark* and *Light* names, **Karawang Theme** pairs the three 
 | **`Karawang: Pakisjaya`** | Light | Northern Java Sea Coast (Pakisjaya) | `0 mdpl` | Sunlit warm coastal limestone, open plains, and paddy emerald |
 | **`Karawang: Industrial`** | Dark (Dimmed) | Central Industrial Belt | `45 mdpl` | Mid-dark steel/slate dusk with warm industrial amber & cyan |
 
+## Why Karawang Theme?
+
+- **Verified WCAG Contrast:** Every build runs automated WCAG contrast checks in [`scripts/build.mjs`](./scripts/build.mjs). Primary text hits **16.16:1** (`Sanggabuana`), **15.99:1** (`Pakisjaya`), and **12.08:1** (`Industrial`)—well above **WCAG AAA (7:1)**—while muted text and syntax accents stay at **4.6:1+** (**WCAG AA+**).
+- **Eye-Friendly Across Lighting Conditions:**
+  - *Sanggabuana* (`#090E0C`) avoids pure `#000000` to reduce text halation during late-night coding.
+  - *Pakisjaya* (`#F7F5EE`) uses warm limestone instead of harsh `#FFFFFF` to cut blue-light glare in bright rooms.
+  - *Industrial* (`#1E242B`) sits in the mid-dark slate range for mixed/ambient lighting.
+- **One Source of Truth:** Consistent colors across VS Code, Cursor, Zed, Neovim, Kitty, Alacritty, Ghostty, WezTerm, Windows Terminal, Tailwind, CSS, Shiki, and Sonora.
+
 ---
 
 ## Palette Tokens
