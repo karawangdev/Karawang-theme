@@ -8,19 +8,26 @@ Official tri-climate developer color system by **[KarawangDev](https://karawangd
 
 <table>
   <tr>
-    <td width="50%" align="center">
+    <td width="33%" align="center">
       <img src="./assets/sanggabuana.jpg" alt="Karawang: Sanggabuana — 1,291 mdpl Dark Landscape" />
       <br />
       <strong>Karawang: Sanggabuana (Dark · 1,291 mdpl)</strong>
       <br />
       <sub>Southern rainforest peaks, cool mist &amp; obsidian shade</sub>
     </td>
-    <td width="50%" align="center">
+    <td width="33%" align="center">
       <img src="./assets/pakisjaya.jpg" alt="Karawang: Pakisjaya — 0 mdpl Light Landscape" />
       <br />
       <strong>Karawang: Pakisjaya (Light · 0 mdpl)</strong>
       <br />
       <sub>Northern Java Sea coast, open paddies &amp; sunlit limestone</sub>
+    </td>
+    <td width="33%" align="center">
+      <img src="./assets/industrial.jpg" alt="Karawang: Industrial — 45 mdpl Dimmed Landscape" />
+      <br />
+      <strong>Karawang: Industrial (Dimmed · 45 mdpl)</strong>
+      <br />
+      <sub>Central industrial belt, steel-slate dawn &amp; warm amber lights</sub>
     </td>
   </tr>
 </table>
