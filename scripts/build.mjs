@@ -876,15 +876,25 @@ return M
 `;
 }
 
+function escapeXml(value) {
+  return String(value)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&apos;');
+}
+
 function renderCardSvg(v, xOffset) {
+  const isDark = v.type === 'dark';
   const swatches = [
     ['Canvas', v.bg.base],
     ['Surface', v.bg.surface],
-    ['Rimba', v.accent.primary],
-    ['Curug', v.accent.teal],
-    ['Langit', v.accent.cyan],
-    ['Terik', v.accent.gold],
-    ['Terakota', v.accent.coral],
+    [isDark ? 'Rimba' : 'Padi', v.accent.primary],
+    [isDark ? 'Curug' : 'Muara', v.accent.teal],
+    [isDark ? 'Embun' : 'Laut', v.accent.cyan],
+    [isDark ? 'Lentera' : 'Terik', v.accent.gold],
+    [isDark ? 'Terakota' : 'Tambak', v.accent.coral],
     ['Senja', v.accent.violet],
   ];
 
@@ -896,8 +906,8 @@ function renderCardSvg(v, xOffset) {
       const sy = 258 + row * 48;
       return `
   <rect x="${sx}" y="${sy}" width="26" height="26" rx="6" fill="${hex}" stroke="${v.border.strong}" stroke-width="1"/>
-  <text x="${sx + 34}" y="${sy + 12}" fill="${v.fg.primary}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">${label}</text>
-  <text x="${sx + 34}" y="${sy + 24}" fill="${v.fg.muted}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">${hex}</text>`;
+  <text x="${sx + 34}" y="${sy + 12}" fill="${v.fg.primary}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">${escapeXml(label)}</text>
+  <text x="${sx + 34}" y="${sy + 24}" fill="${v.fg.muted}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">${escapeXml(hex)}</text>`;
     })
     .join('');
 
@@ -907,24 +917,24 @@ function renderCardSvg(v, xOffset) {
   <circle cx="${xOffset + 34}" cy="53" r="5" fill="${v.accent.coral}"/>
   <circle cx="${xOffset + 50}" cy="53" r="5" fill="${v.accent.gold}"/>
   <circle cx="${xOffset + 66}" cy="53" r="5" fill="${v.accent.primary}"/>
-  <text x="${xOffset + 86}" y="57" fill="${v.fg.primary}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700">${v.displayName}</text>
-  <text x="${xOffset + 468}" y="57" text-anchor="end" fill="${v.accent.primary}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">${v.elevation}</text>
+  <text x="${xOffset + 86}" y="57" fill="${v.fg.primary}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700">${escapeXml(v.displayName)}</text>
+  <text x="${xOffset + 468}" y="57" text-anchor="end" fill="${v.accent.primary}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">${escapeXml(v.elevation)}</text>
 
-  <text x="${xOffset + 24}" y="94" fill="${v.fg.muted}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">${v.region} · ${v.weather}</text>
+  <text x="${xOffset + 24}" y="94" fill="${v.fg.muted}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">${escapeXml(`${v.region} · ${v.weather}`)}</text>
 
   <rect x="${xOffset + 16}" y="108" width="468" height="134" rx="10" fill="${v.bg.surface}" stroke="${v.border.subtle}"/>
   <text x="${xOffset + 30}" y="132" fill="${v.fg.muted}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-style="italic">// Karawang dual-climate dev token preview</text>
   <text x="${xOffset + 30}" y="154" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">
-    <tspan fill="${v.accent.coral}">export const </tspan><tspan fill="${v.accent.cyan}">climate</tspan><tspan fill="${v.accent.violet}"> = </tspan><tspan fill="${v.accent.sage}">"${v.name.toLowerCase()}"</tspan><tspan fill="${v.fg.muted}">;</tspan>
+    <tspan fill="${v.accent.coral}">export const </tspan><tspan fill="${v.accent.cyan}">climate</tspan><tspan fill="${v.accent.violet}"> = </tspan><tspan fill="${v.accent.sage}">&quot;${escapeXml(v.name.toLowerCase())}&quot;</tspan><tspan fill="${v.fg.muted}">;</tspan>
   </text>
   <text x="${xOffset + 30}" y="176" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">
     <tspan fill="${v.accent.coral}">const </tspan><tspan fill="${v.fg.primary}">elevationM</tspan><tspan fill="${v.accent.violet}"> = </tspan><tspan fill="${v.accent.gold}">${v.name === 'Sanggabuana' ? '1291' : '0'}</tspan><tspan fill="${v.fg.muted}">;</tspan>
   </text>
   <text x="${xOffset + 30}" y="198" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">
-    <tspan fill="${v.accent.coral}">return </tspan><tspan fill="${v.accent.teal}">shipFeature</tspan><tspan fill="${v.fg.secondary}">({ region: </tspan><tspan fill="${v.accent.sage}">"Karawang"</tspan><tspan fill="${v.fg.secondary}"> });</tspan>
+    <tspan fill="${v.accent.coral}">return </tspan><tspan fill="${v.accent.teal}">shipFeature</tspan><tspan fill="${v.fg.secondary}">({ region: </tspan><tspan fill="${v.accent.sage}">&quot;Karawang&quot;</tspan><tspan fill="${v.fg.secondary}"> });</tspan>
   </text>
   <rect x="${xOffset + 30}" y="212" width="108" height="18" rx="9" fill="${v.accent.deep}"/>
-  <text x="${xOffset + 84}" y="224" text-anchor="middle" fill="${v.fg.onAccent}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">${v.type.toUpperCase()} READY</text>
+  <text x="${xOffset + 84}" y="224" text-anchor="middle" fill="${v.fg.onAccent}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">${escapeXml(v.type.toUpperCase())} READY</text>
   ${swatchNodes}`;
 }
 

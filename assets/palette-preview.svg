@@ -9,18 +9,18 @@
   <text x="102" y="57" fill="#E4ECE7" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700">Karawang: Sanggabuana</text>
   <text x="484" y="57" text-anchor="end" fill="#34D399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">1,291 mdpl</text>
 
-  <text x="40" y="94" fill="#7B9487" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Karawang Selatan (Pangkalan - Tegalwaru) · Sejuk, Rimba Hijau & Embun Pegunungan</text>
+  <text x="40" y="94" fill="#7B9487" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Karawang Selatan (Pangkalan - Tegalwaru) · Sejuk, Rimba Hijau &amp; Embun Pegunungan</text>
 
   <rect x="32" y="108" width="468" height="134" rx="10" fill="#101714" stroke="#1C2A23"/>
   <text x="46" y="132" fill="#7B9487" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-style="italic">// Karawang dual-climate dev token preview</text>
   <text x="46" y="154" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">
-    <tspan fill="#E87A64">export const </tspan><tspan fill="#56CCF2">climate</tspan><tspan fill="#B49BF5"> = </tspan><tspan fill="#86EFAC">"sanggabuana"</tspan><tspan fill="#7B9487">;</tspan>
+    <tspan fill="#E87A64">export const </tspan><tspan fill="#56CCF2">climate</tspan><tspan fill="#B49BF5"> = </tspan><tspan fill="#86EFAC">&quot;sanggabuana&quot;</tspan><tspan fill="#7B9487">;</tspan>
   </text>
   <text x="46" y="176" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">
     <tspan fill="#E87A64">const </tspan><tspan fill="#E4ECE7">elevationM</tspan><tspan fill="#B49BF5"> = </tspan><tspan fill="#E5B567">1291</tspan><tspan fill="#7B9487">;</tspan>
   </text>
   <text x="46" y="198" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">
-    <tspan fill="#E87A64">return </tspan><tspan fill="#2DD4BF">shipFeature</tspan><tspan fill="#B3C5BB">({ region: </tspan><tspan fill="#86EFAC">"Karawang"</tspan><tspan fill="#B3C5BB"> });</tspan>
+    <tspan fill="#E87A64">return </tspan><tspan fill="#2DD4BF">shipFeature</tspan><tspan fill="#B3C5BB">({ region: </tspan><tspan fill="#86EFAC">&quot;Karawang&quot;</tspan><tspan fill="#B3C5BB"> });</tspan>
   </text>
   <rect x="46" y="212" width="108" height="18" rx="9" fill="#10B981"/>
   <text x="100" y="224" text-anchor="middle" fill="#05140E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">DARK READY</text>
@@ -38,10 +38,10 @@
   <text x="422" y="270" fill="#E4ECE7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">Curug</text>
   <text x="422" y="282" fill="#7B9487" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">#2DD4BF</text>
   <rect x="40" y="306" width="26" height="26" rx="6" fill="#56CCF2" stroke="#2C4137" stroke-width="1"/>
-  <text x="74" y="318" fill="#E4ECE7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">Langit</text>
+  <text x="74" y="318" fill="#E4ECE7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">Embun</text>
   <text x="74" y="330" fill="#7B9487" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">#56CCF2</text>
   <rect x="156" y="306" width="26" height="26" rx="6" fill="#E5B567" stroke="#2C4137" stroke-width="1"/>
-  <text x="190" y="318" fill="#E4ECE7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">Terik</text>
+  <text x="190" y="318" fill="#E4ECE7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">Lentera</text>
   <text x="190" y="330" fill="#7B9487" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">#E5B567</text>
   <rect x="272" y="306" width="26" height="26" rx="6" fill="#E87A64" stroke="#2C4137" stroke-width="1"/>
   <text x="306" y="318" fill="#E4ECE7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">Terakota</text>
@@ -58,18 +58,18 @@
   <text x="618" y="57" fill="#161B18" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700">Karawang: Pakisjaya</text>
   <text x="1000" y="57" text-anchor="end" fill="#047857" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">0 mdpl</text>
 
-  <text x="556" y="94" fill="#56665E" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Karawang Utara (Pesisir Laut Jawa) · Terik Matahari, Pasir Kapur & Sawah Terbuka</text>
+  <text x="556" y="94" fill="#56665E" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Karawang Utara (Pesisir Laut Jawa) · Terik Matahari, Pasir Kapur &amp; Sawah Terbuka</text>
 
   <rect x="548" y="108" width="468" height="134" rx="10" fill="#FFFFFF" stroke="#E2DFD4"/>
   <text x="562" y="132" fill="#56665E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-style="italic">// Karawang dual-climate dev token preview</text>
   <text x="562" y="154" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">
-    <tspan fill="#B93829">export const </tspan><tspan fill="#0369A1">climate</tspan><tspan fill="#6D28D9"> = </tspan><tspan fill="#15803D">"pakisjaya"</tspan><tspan fill="#56665E">;</tspan>
+    <tspan fill="#B93829">export const </tspan><tspan fill="#0369A1">climate</tspan><tspan fill="#6D28D9"> = </tspan><tspan fill="#15803D">&quot;pakisjaya&quot;</tspan><tspan fill="#56665E">;</tspan>
   </text>
   <text x="562" y="176" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">
     <tspan fill="#B93829">const </tspan><tspan fill="#161B18">elevationM</tspan><tspan fill="#6D28D9"> = </tspan><tspan fill="#9A4809">0</tspan><tspan fill="#56665E">;</tspan>
   </text>
   <text x="562" y="198" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">
-    <tspan fill="#B93829">return </tspan><tspan fill="#0F766E">shipFeature</tspan><tspan fill="#36413B">({ region: </tspan><tspan fill="#15803D">"Karawang"</tspan><tspan fill="#36413B"> });</tspan>
+    <tspan fill="#B93829">return </tspan><tspan fill="#0F766E">shipFeature</tspan><tspan fill="#36413B">({ region: </tspan><tspan fill="#15803D">&quot;Karawang&quot;</tspan><tspan fill="#36413B"> });</tspan>
   </text>
   <rect x="562" y="212" width="108" height="18" rx="9" fill="#065F46"/>
   <text x="616" y="224" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">LIGHT READY</text>
@@ -81,19 +81,19 @@
   <text x="706" y="270" fill="#161B18" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">Surface</text>
   <text x="706" y="282" fill="#56665E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">#FFFFFF</text>
   <rect x="788" y="258" width="26" height="26" rx="6" fill="#047857" stroke="#C8C3B4" stroke-width="1"/>
-  <text x="822" y="270" fill="#161B18" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">Rimba</text>
+  <text x="822" y="270" fill="#161B18" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">Padi</text>
   <text x="822" y="282" fill="#56665E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">#047857</text>
   <rect x="904" y="258" width="26" height="26" rx="6" fill="#0F766E" stroke="#C8C3B4" stroke-width="1"/>
-  <text x="938" y="270" fill="#161B18" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">Curug</text>
+  <text x="938" y="270" fill="#161B18" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">Muara</text>
   <text x="938" y="282" fill="#56665E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">#0F766E</text>
   <rect x="556" y="306" width="26" height="26" rx="6" fill="#0369A1" stroke="#C8C3B4" stroke-width="1"/>
-  <text x="590" y="318" fill="#161B18" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">Langit</text>
+  <text x="590" y="318" fill="#161B18" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">Laut</text>
   <text x="590" y="330" fill="#56665E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">#0369A1</text>
   <rect x="672" y="306" width="26" height="26" rx="6" fill="#9A4809" stroke="#C8C3B4" stroke-width="1"/>
   <text x="706" y="318" fill="#161B18" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">Terik</text>
   <text x="706" y="330" fill="#56665E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">#9A4809</text>
   <rect x="788" y="306" width="26" height="26" rx="6" fill="#B93829" stroke="#C8C3B4" stroke-width="1"/>
-  <text x="822" y="318" fill="#161B18" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">Terakota</text>
+  <text x="822" y="318" fill="#161B18" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">Tambak</text>
   <text x="822" y="330" fill="#56665E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">#B93829</text>
   <rect x="904" y="306" width="26" height="26" rx="6" fill="#6D28D9" stroke="#C8C3B4" stroke-width="1"/>
   <text x="938" y="318" fill="#161B18" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">Senja</text>
