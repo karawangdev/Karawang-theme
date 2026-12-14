@@ -4,7 +4,7 @@
 
 # Karawang Theme
 
-Official dual-climate developer color system by **[KarawangDev](https://karawangdev.com)**.
+Official tri-climate developer color system by **[KarawangDev](https://karawangdev.com)**.
 
 <table>
   <tr>
@@ -27,14 +27,15 @@ Official dual-climate developer color system by **[KarawangDev](https://karawang
 
 ![Karawang Theme Preview](./assets/palette-preview.svg)
 
-## Two Poles of Karawang Geography
+## Three Poles of Karawang
 
-Instead of generic *Dark* and *Light* names, **Karawang Theme** pairs the two real climate poles of Karawang Regency, West Java:
+Instead of generic *Dark* and *Light* names, **Karawang Theme** pairs the three real climates of Karawang Regency, West Java:
 
 | Variant | Type | Region | Elevation | Atmosphere |
 | :--- | :--- | :--- | :--- | :--- |
 | **`Karawang: Sanggabuana`** | Dark | Southern Mountains (Pangkalan – Tegalwaru) | `1,291 mdpl` | Cool tropical rainforest shade, mist, and lush canopy green |
 | **`Karawang: Pakisjaya`** | Light | Northern Java Sea Coast (Pakisjaya) | `0 mdpl` | Sunlit warm coastal limestone, open plains, and paddy emerald |
+| **`Karawang: Industrial`** | Dark (Dimmed) | Central Industrial Belt | `45 mdpl` | Mid-dark steel/slate dusk with warm industrial amber & cyan |
 
 ---
 
