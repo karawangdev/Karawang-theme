@@ -1036,16 +1036,25 @@ async function main() {
       'ports/vscode/themes/karawang-pakisjaya-color-theme.json',
       generateVscodeTheme(palette.variants.pakisjaya),
     ],
+    [
+      'ports/vscode/themes/karawang-industrial-color-theme.json',
+      generateVscodeTheme(palette.variants.industrial),
+    ],
     ['ports/shiki/karawang-sanggabuana.json', generateShikiTheme(palette.variants.sanggabuana)],
     ['ports/shiki/karawang-pakisjaya.json', generateShikiTheme(palette.variants.pakisjaya)],
+    ['ports/shiki/karawang-industrial.json', generateShikiTheme(palette.variants.industrial)],
     ['ports/ghostty/karawang-sanggabuana', generateGhostty(palette.variants.sanggabuana)],
     ['ports/ghostty/karawang-pakisjaya', generateGhostty(palette.variants.pakisjaya)],
+    ['ports/ghostty/karawang-industrial', generateGhostty(palette.variants.industrial)],
     ['ports/kitty/karawang-sanggabuana.conf', generateKitty(palette.variants.sanggabuana)],
     ['ports/kitty/karawang-pakisjaya.conf', generateKitty(palette.variants.pakisjaya)],
+    ['ports/kitty/karawang-industrial.conf', generateKitty(palette.variants.industrial)],
     ['ports/alacritty/karawang-sanggabuana.toml', generateAlacritty(palette.variants.sanggabuana)],
     ['ports/alacritty/karawang-pakisjaya.toml', generateAlacritty(palette.variants.pakisjaya)],
+    ['ports/alacritty/karawang-industrial.toml', generateAlacritty(palette.variants.industrial)],
     ['ports/wezterm/karawang-sanggabuana.toml', generateWezterm(palette.variants.sanggabuana)],
     ['ports/wezterm/karawang-pakisjaya.toml', generateWezterm(palette.variants.pakisjaya)],
+    ['ports/wezterm/karawang-industrial.toml', generateWezterm(palette.variants.industrial)],
     ['ports/windows-terminal/karawang-schemes.json', generateWindowsTerminal(palette)],
     ['ports/zed/themes/karawang.json', generateZedTheme(palette)],
     [
@@ -1056,6 +1065,10 @@ async function main() {
       'ports/sonora/karawang/pakisjaya.json',
       generateSonoraTheme(palette.variants.pakisjaya, palette.meta),
     ],
+    [
+      'ports/sonora/karawang/industrial.json',
+      generateSonoraTheme(palette.variants.industrial, palette.meta),
+    ],
     ['ports/neovim/lua/karawang/palette.lua', generateNeovimPaletteLua(palette)],
     ['ports/neovim/lua/karawang/init.lua', generateNeovimInitLua()],
     [
@@ -1065,6 +1078,10 @@ async function main() {
     [
       'ports/neovim/colors/karawang-pakisjaya.lua',
       'require("karawang").load("pakisjaya")\n',
+    ],
+    [
+      'ports/neovim/colors/karawang-industrial.lua',
+      'require("karawang").load("industrial")\n',
     ],
     ['assets/palette-preview.svg', generatePreviewSvg(palette)],
   ]);

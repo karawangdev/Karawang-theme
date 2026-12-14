@@ -44,5 +44,28 @@
     "brightPurple": "#7C3AED",
     "brightCyan": "#0D9488",
     "brightWhite": "#F7F5EE"
+  },
+  {
+    "name": "Karawang: Industrial",
+    "background": "#1E242B",
+    "foreground": "#DCE3EA",
+    "cursorColor": "#E5A952",
+    "selectionBackground": "#35404D",
+    "black": "#252C35",
+    "red": "#E87A64",
+    "green": "#34D399",
+    "yellow": "#E5A952",
+    "blue": "#56B6C2",
+    "purple": "#B49BF5",
+    "cyan": "#2DD4BF",
+    "white": "#C8D1DA",
+    "brightBlack": "#5F6D7A",
+    "brightRed": "#F59885",
+    "brightGreen": "#6EE7B7",
+    "brightYellow": "#F2CA85",
+    "brightBlue": "#7AD0DC",
+    "brightPurple": "#CBB9F8",
+    "brightCyan": "#5EEAD4",
+    "brightWhite": "#DCE3EA"
   }
 ]

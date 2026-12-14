@@ -1,6 +1,6 @@
 {
   "name": "@karawangdev/karawang-theme",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": false,
   "type": "module",
   "description": "Karawang developer color system featuring Karawang: Sanggabuana (Dark) and Karawang: Pakisjaya (Light) across VS Code, terminals, Neovim, Zed, Shiki, CSS, and Tailwind.",

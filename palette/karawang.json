@@ -7,7 +7,7 @@
     "website": "https://karawangdev.com",
     "repository": "https://github.com/karawangdev/Karawang-theme",
     "license": "MIT",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "tagline": "Dual-climate developer color system inspired by Karawang geography: sunlit northern coast of Pakisjaya (0 mdpl) and lush southern peaks of Sanggabuana (1,291 mdpl)."
   },
   "variants": {
@@ -131,6 +131,67 @@
         "brightMagenta": "#7C3AED",
         "brightCyan": "#0D9488",
         "brightWhite": "#F7F5EE"
+      }
+    },
+    "industrial": {
+      "id": "karawang-industrial",
+      "name": "Industrial",
+      "displayName": "Karawang: Industrial",
+      "type": "dark",
+      "elevation": "45 mdpl",
+      "region": "Karawang Tengah (Zona Industri)",
+      "weather": "Senja Baja, Kabut Fajar & Lampu Pabrik",
+      "bg": {
+        "void": "#181D23",
+        "base": "#1E242B",
+        "surface": "#252C35",
+        "elevated": "#2C343F",
+        "highlight": "#35404D"
+      },
+      "border": {
+        "subtle": "#323B46",
+        "strong": "#475464"
+      },
+      "fg": {
+        "primary": "#DCE3EA",
+        "secondary": "#B2BEC9",
+        "muted": "#8896A4",
+        "subtle": "#5F6D7A",
+        "onAccent": "#14181D"
+      },
+      "accent": {
+        "primary": "#E5A952",
+        "deep": "#C88A32",
+        "teal": "#34D399",
+        "cyan": "#56B6C2",
+        "gold": "#E5B567",
+        "coral": "#E87A64",
+        "violet": "#B49BF5",
+        "sage": "#86EFAC"
+      },
+      "status": {
+        "success": "#34D399",
+        "info": "#56B6C2",
+        "warning": "#E5A952",
+        "error": "#F07178"
+      },
+      "ansi": {
+        "black": "#252C35",
+        "red": "#E87A64",
+        "green": "#34D399",
+        "yellow": "#E5A952",
+        "blue": "#56B6C2",
+        "magenta": "#B49BF5",
+        "cyan": "#2DD4BF",
+        "white": "#C8D1DA",
+        "brightBlack": "#5F6D7A",
+        "brightRed": "#F59885",
+        "brightGreen": "#6EE7B7",
+        "brightYellow": "#F2CA85",
+        "brightBlue": "#7AD0DC",
+        "brightMagenta": "#CBB9F8",
+        "brightCyan": "#5EEAD4",
+        "brightWhite": "#DCE3EA"
       }
     }
   }

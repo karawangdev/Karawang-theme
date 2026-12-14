@@ -2,7 +2,7 @@
   "name": "karawang-theme",
   "displayName": "Karawang Theme",
   "description": "Dual-climate developer theme from KarawangDev: Karawang: Sanggabuana (Dark) & Karawang: Pakisjaya (Light).",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "publisher": "karawangdev",
   "icon": "icon.png",
   "license": "MIT",
@@ -36,6 +36,11 @@
         "label": "Karawang: Pakisjaya",
         "uiTheme": "vs",
         "path": "./themes/karawang-pakisjaya-color-theme.json"
+      },
+      {
+        "label": "Karawang: Industrial",
+        "uiTheme": "vs-dark",
+        "path": "./themes/karawang-industrial-color-theme.json"
       }
     ]
   }

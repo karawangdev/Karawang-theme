@@ -1,0 +1,1 @@
+require("karawang").load("industrial")
