@@ -1,13 +1,26 @@
-# Karawang Theme for VS Code & Cursor
+# Karawang Theme
 
-Dual-climate color system by [KarawangDev](https://karawangdev.com):
+A tri-climate developer color system by **[KarawangDev](https://karawangdev.com)**, inspired by the geography and atmosphere of Karawang, West Java.
 
-- **Karawang: Sanggabuana** (`Dark`) — 1,291 mdpl, lush southern mountain green & obsidian shade.
-- **Karawang: Pakisjaya** (`Light`) — 0 mdpl, sunlit northern coastal limestone & crisp paddy emerald.
+## Themes Included
 
-## Local Install
+| Variant | Type | Atmosphere |
+| :--- | :--- | :--- |
+| **Karawang: Sanggabuana** | Dark | `1,291 mdpl` — Southern rainforest peaks, cool mist & obsidian shade |
+| **Karawang: Pakisjaya** | Light | `0 mdpl` — Northern Java Sea coast, open paddies & sunlit limestone |
+| **Karawang: Industrial** | Dark (Dimmed) | `45 mdpl` — Mid-dark steel/slate dusk with warm industrial amber & cyan |
 
-Symlink or copy this directory (`ports/vscode`) into:
+## Installation
 
-- **VS Code:** `~/.vscode/extensions/karawangdev.karawang-theme-1.0.0`
-- **Cursor:** `~/.cursor/extensions/karawangdev.karawang-theme-1.0.0`
+### From Marketplace
+1. Open **Extensions** (`Cmd+Shift+X` / `Ctrl+Shift+X`) in VS Code or Cursor.
+2. Search for **Karawang Theme** (`karawangdev.karawang-theme`).
+3. Click **Install**.
+
+### Activate
+1. Open the Color Theme picker (`Cmd+K Cmd+T` / `Ctrl+K Ctrl+T`).
+2. Select **Karawang: Sanggabuana**, **Karawang: Pakisjaya**, or **Karawang: Industrial**.
+
+## Links
+- **Source & Other Ports (Zed, Neovim, Kitty, Alacritty, Ghostty, Sonora, Tailwind, Shiki):** [github.com/karawangdev/Karawang-theme](https://github.com/karawangdev/Karawang-theme)
+- **Website:** [karawangdev.com](https://karawangdev.com)
