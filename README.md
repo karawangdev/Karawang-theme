@@ -2,6 +2,25 @@
 
 Official dual-climate developer color system by **[KarawangDev](https://karawangdev.com)**.
 
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="./assets/sanggabuana.jpg" alt="Karawang: Sanggabuana — 1,291 mdpl Dark Landscape" />
+      <br />
+      <strong>Karawang: Sanggabuana (Dark · 1,291 mdpl)</strong>
+      <br />
+      <sub>Southern rainforest peaks, cool mist &amp; obsidian shade</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="./assets/pakisjaya.jpg" alt="Karawang: Pakisjaya — 0 mdpl Light Landscape" />
+      <br />
+      <strong>Karawang: Pakisjaya (Light · 0 mdpl)</strong>
+      <br />
+      <sub>Northern Java Sea coast, open paddies &amp; sunlit limestone</sub>
+    </td>
+  </tr>
+</table>
+
 ![Karawang Theme Preview](./assets/palette-preview.svg)
 
 ## Two Poles of Karawang Geography
