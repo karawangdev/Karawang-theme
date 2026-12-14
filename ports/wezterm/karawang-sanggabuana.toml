@@ -1,0 +1,39 @@
+# Karawang: Sanggabuana (1,291 mdpl · Sejuk, Rimba Hijau & Embun Pegunungan)
+# Generated from palette/karawang.json
+
+[metadata]
+name = "Karawang: Sanggabuana"
+author = "KarawangDev"
+origin_url = "https://github.com/karawangdev/Karawang-theme"
+
+[colors]
+foreground = "#E4ECE7"
+background = "#090E0C"
+cursor_bg = "#34D399"
+cursor_border = "#34D399"
+cursor_fg = "#05140E"
+selection_bg = "#1F2E27"
+selection_fg = "#E4ECE7"
+split = "#1C2A23"
+
+ansi = [
+  "#101714",
+  "#E87A64",
+  "#34D399",
+  "#E5B567",
+  "#56CCF2",
+  "#B49BF5",
+  "#2DD4BF",
+  "#C8D6CE",
+]
+
+brights = [
+  "#556C60",
+  "#F59885",
+  "#6EE7B7",
+  "#F2CA85",
+  "#7DD8F6",
+  "#CBB9F8",
+  "#5EEAD4",
+  "#E4ECE7",
+]

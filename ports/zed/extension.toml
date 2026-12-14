@@ -1,0 +1,7 @@
+id = "karawang-theme"
+name = "Karawang Theme"
+version = "1.0.0"
+schema_version = 1
+authors = ["KarawangDev <https://karawangdev.com>"]
+description = "Karawang: Sanggabuana (Dark) & Karawang: Pakisjaya (Light) color schemes."
+repository = "https://github.com/karawangdev/Karawang-theme"

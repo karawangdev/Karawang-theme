@@ -1,0 +1,90 @@
+/* Generated from palette/karawang.json — do not edit manually */
+:root,
+[data-theme="pakisjaya"],
+[data-karawang-theme="pakisjaya"] {
+  color-scheme: light;
+  --kd-bg-void: #ECE9DF;
+  --kd-bg-base: #F7F5EE;
+  --kd-bg-surface: #FFFFFF;
+  --kd-bg-elevated: #EFECE3;
+  --kd-bg-highlight: #DCECE3;
+  --kd-border-subtle: #E2DFD4;
+  --kd-border-strong: #C8C3B4;
+  --kd-fg-primary: #161B18;
+  --kd-fg-secondary: #36413B;
+  --kd-fg-muted: #56665E;
+  --kd-fg-subtle: #8D9A93;
+  --kd-fg-on-accent: #FFFFFF;
+  --kd-accent-primary: #047857;
+  --kd-accent-deep: #065F46;
+  --kd-accent-teal: #0F766E;
+  --kd-accent-cyan: #0369A1;
+  --kd-accent-gold: #9A4809;
+  --kd-accent-coral: #B93829;
+  --kd-accent-violet: #6D28D9;
+  --kd-accent-sage: #15803D;
+  --kd-status-success: #047857;
+  --kd-status-info: #0369A1;
+  --kd-status-warning: #9A4809;
+  --kd-status-error: #B93829;
+}
+
+.dark,
+[data-theme="sanggabuana"],
+[data-karawang-theme="sanggabuana"] {
+  color-scheme: dark;
+  --kd-bg-void: #060908;
+  --kd-bg-base: #090E0C;
+  --kd-bg-surface: #101714;
+  --kd-bg-elevated: #16201C;
+  --kd-bg-highlight: #1F2E27;
+  --kd-border-subtle: #1C2A23;
+  --kd-border-strong: #2C4137;
+  --kd-fg-primary: #E4ECE7;
+  --kd-fg-secondary: #B3C5BB;
+  --kd-fg-muted: #7B9487;
+  --kd-fg-subtle: #556C60;
+  --kd-fg-on-accent: #05140E;
+  --kd-accent-primary: #34D399;
+  --kd-accent-deep: #10B981;
+  --kd-accent-teal: #2DD4BF;
+  --kd-accent-cyan: #56CCF2;
+  --kd-accent-gold: #E5B567;
+  --kd-accent-coral: #E87A64;
+  --kd-accent-violet: #B49BF5;
+  --kd-accent-sage: #86EFAC;
+  --kd-status-success: #34D399;
+  --kd-status-info: #56CCF2;
+  --kd-status-warning: #E5B567;
+  --kd-status-error: #F07178;
+}
+
+@media (prefers-color-scheme: dark) {
+  .karawang-auto:not([data-theme="pakisjaya"]) {
+    color-scheme: dark;
+    --kd-bg-void: #060908;
+    --kd-bg-base: #090E0C;
+    --kd-bg-surface: #101714;
+    --kd-bg-elevated: #16201C;
+    --kd-bg-highlight: #1F2E27;
+    --kd-border-subtle: #1C2A23;
+    --kd-border-strong: #2C4137;
+    --kd-fg-primary: #E4ECE7;
+    --kd-fg-secondary: #B3C5BB;
+    --kd-fg-muted: #7B9487;
+    --kd-fg-subtle: #556C60;
+    --kd-fg-on-accent: #05140E;
+    --kd-accent-primary: #34D399;
+    --kd-accent-deep: #10B981;
+    --kd-accent-teal: #2DD4BF;
+    --kd-accent-cyan: #56CCF2;
+    --kd-accent-gold: #E5B567;
+    --kd-accent-coral: #E87A64;
+    --kd-accent-violet: #B49BF5;
+    --kd-accent-sage: #86EFAC;
+    --kd-status-success: #34D399;
+    --kd-status-info: #56CCF2;
+    --kd-status-warning: #E5B567;
+    --kd-status-error: #F07178;
+  }
+}

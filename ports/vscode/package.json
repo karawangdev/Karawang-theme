@@ -1,0 +1,41 @@
+{
+  "name": "karawang-theme",
+  "displayName": "Karawang Theme",
+  "description": "Dual-climate developer theme from KarawangDev: Karawang: Sanggabuana (Dark) & Karawang: Pakisjaya (Light).",
+  "version": "1.0.0",
+  "publisher": "karawangdev",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/karawangdev/Karawang-theme.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "karawang",
+    "karawangdev",
+    "sanggabuana",
+    "pakisjaya",
+    "dark",
+    "light",
+    "emerald"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Karawang: Sanggabuana",
+        "uiTheme": "vs-dark",
+        "path": "./themes/karawang-sanggabuana-color-theme.json"
+      },
+      {
+        "label": "Karawang: Pakisjaya",
+        "uiTheme": "vs",
+        "path": "./themes/karawang-pakisjaya-color-theme.json"
+      }
+    ]
+  }
+}

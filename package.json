@@ -1,0 +1,35 @@
+{
+  "name": "@karawangdev/karawang-theme",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "Karawang developer color system featuring Karawang: Sanggabuana (Dark) and Karawang: Pakisjaya (Light) across VS Code, terminals, Neovim, Zed, Shiki, CSS, and Tailwind.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/karawangdev/Karawang-theme.git"
+  },
+  "homepage": "https://karawangdev.com",
+  "keywords": [
+    "karawang",
+    "karawangdev",
+    "color-scheme",
+    "theme",
+    "sanggabuana",
+    "pakisjaya",
+    "vscode-theme",
+    "ghostty",
+    "neovim",
+    "zed",
+    "tailwind"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check"
+  },
+  "exports": {
+    "./palette": "./palette/karawang.json",
+    "./css": "./ports/css/karawang.css",
+    "./tailwind": "./ports/tailwind/preset.js"
+  }
+}

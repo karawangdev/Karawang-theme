@@ -1,0 +1,26 @@
+# Karawang: Sanggabuana (1,291 mdpl · Sejuk, Rimba Hijau & Embun Pegunungan)
+# Generated from palette/karawang.json
+
+background = 090E0C
+foreground = E4ECE7
+cursor-color = 34D399
+cursor-text = 05140E
+selection-background = 1F2E27
+selection-foreground = E4ECE7
+
+palette = 0=#101714
+palette = 1=#E87A64
+palette = 2=#34D399
+palette = 3=#E5B567
+palette = 4=#56CCF2
+palette = 5=#B49BF5
+palette = 6=#2DD4BF
+palette = 7=#C8D6CE
+palette = 8=#556C60
+palette = 9=#F59885
+palette = 10=#6EE7B7
+palette = 11=#F2CA85
+palette = 12=#7DD8F6
+palette = 13=#CBB9F8
+palette = 14=#5EEAD4
+palette = 15=#E4ECE7

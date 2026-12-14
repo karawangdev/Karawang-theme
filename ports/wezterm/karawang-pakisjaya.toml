@@ -1,0 +1,39 @@
+# Karawang: Pakisjaya (0 mdpl · Terik Matahari, Pasir Kapur & Sawah Terbuka)
+# Generated from palette/karawang.json
+
+[metadata]
+name = "Karawang: Pakisjaya"
+author = "KarawangDev"
+origin_url = "https://github.com/karawangdev/Karawang-theme"
+
+[colors]
+foreground = "#161B18"
+background = "#F7F5EE"
+cursor_bg = "#047857"
+cursor_border = "#047857"
+cursor_fg = "#FFFFFF"
+selection_bg = "#DCECE3"
+selection_fg = "#161B18"
+split = "#E2DFD4"
+
+ansi = [
+  "#161B18",
+  "#B93829",
+  "#047857",
+  "#9A4809",
+  "#0369A1",
+  "#6D28D9",
+  "#0F766E",
+  "#DCE0DC",
+]
+
+brights = [
+  "#56665E",
+  "#D14635",
+  "#059669",
+  "#B45309",
+  "#0284C7",
+  "#7C3AED",
+  "#0D9488",
+  "#F7F5EE",
+]
