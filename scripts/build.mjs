@@ -965,6 +965,56 @@ async function emitFile(relPath, content) {
   await writeFile(fullPath, content, 'utf8');
 }
 
+function generateSonoraTheme(v, meta) {
+  const doc = {
+    name: `Karawang ${v.name}`,
+    author: meta.author,
+    version: 1,
+    theme: {
+      background: v.bg.base,
+      foreground: v.fg.primary,
+      muted: v.bg.elevated,
+      muted_foreground: v.fg.muted,
+      border: v.border.subtle,
+
+      secondary: v.bg.elevated,
+      secondary_hover: v.bg.highlight,
+      secondary_active: v.border.strong,
+      primary: v.accent.primary,
+      primary_foreground: v.fg.onAccent,
+      primary_hover: v.accent.deep,
+      danger: v.status.error,
+      danger_foreground: v.fg.onAccent,
+      danger_hover: v.accent.coral,
+
+      sidebar: v.bg.void,
+      sidebar_accent: v.bg.highlight,
+      sidebar_border: v.border.subtle,
+      title_bar_border: v.border.subtle,
+
+      popover: v.bg.surface,
+      popover_foreground: v.fg.primary,
+      overlay: v.bg.elevated,
+      overlay_foreground: v.fg.primary,
+
+      table_head: v.bg.surface,
+      table_head_foreground: v.fg.secondary,
+      table_row_border: v.border.subtle,
+      table_hover: v.bg.elevated,
+      table_active: `${v.accent.primary}26`,
+      table_active_border: v.accent.primary,
+
+      progress_bar: v.accent.primary,
+      selection: v.accent.deep,
+      status_error: v.status.error,
+      status_success: v.status.success,
+      status_warning: v.status.warning,
+      status_info: v.status.info,
+    },
+  };
+  return JSON.stringify(doc, null, 2) + '\n';
+}
+
 async function main() {
   const raw = await readFile(join(ROOT, 'palette/karawang.json'), 'utf8');
   const palette = JSON.parse(raw);
@@ -998,6 +1048,14 @@ async function main() {
     ['ports/wezterm/karawang-pakisjaya.toml', generateWezterm(palette.variants.pakisjaya)],
     ['ports/windows-terminal/karawang-schemes.json', generateWindowsTerminal(palette)],
     ['ports/zed/themes/karawang.json', generateZedTheme(palette)],
+    [
+      'ports/sonora/karawang/sanggabuana.json',
+      generateSonoraTheme(palette.variants.sanggabuana, palette.meta),
+    ],
+    [
+      'ports/sonora/karawang/pakisjaya.json',
+      generateSonoraTheme(palette.variants.pakisjaya, palette.meta),
+    ],
     ['ports/neovim/lua/karawang/palette.lua', generateNeovimPaletteLua(palette)],
     ['ports/neovim/lua/karawang/init.lua', generateNeovimInitLua()],
     [

@@ -2,8 +2,9 @@
   "name": "karawang-theme",
   "displayName": "Karawang Theme",
   "description": "Dual-climate developer theme from KarawangDev: Karawang: Sanggabuana (Dark) & Karawang: Pakisjaya (Light).",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "karawangdev",
+  "icon": "icon.png",
   "license": "MIT",
   "repository": {
     "type": "git",

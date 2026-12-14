@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./assets/icon.png" width="96" alt="Karawang Theme Icon" />
+</p>
+
 # Karawang Theme
 
 Official dual-climate developer color system by **[KarawangDev](https://karawangdev.com)**.
