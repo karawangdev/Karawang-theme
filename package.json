@@ -36,7 +36,7 @@
     "./tailwind": "./ports/tailwind/preset.js"
   },
   "dependencies": {
-    "astro": "^5.18.2"
+    "astro": "^7.4.7"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
