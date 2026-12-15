@@ -1,0 +1,220 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ThemePreviewWidget from '../components/ThemePreviewWidget.astro';
+import {
+  FAQ_ITEMS,
+  PALETTE,
+  REPO_URL,
+  SITE_ORIGIN,
+  THEME_PORTS,
+  VARIANTS,
+} from '../data/themeCatalog';
+
+const featuredPorts = THEME_PORTS.slice(0, 6);
+
+const homeSchemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Karawang Theme',
+    url: `${SITE_ORIGIN}/`,
+    inLanguage: 'id-ID',
+    publisher: { '@type': 'Organization', name: 'KarawangDev', url: 'https://karawangdev.com/' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Karawang Theme (Sanggabuana & Pakisjaya)',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Windows, macOS, Linux',
+    url: `${SITE_ORIGIN}/`,
+    softwareVersion: PALETTE.meta.version,
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'IDR' },
+    provider: { '@type': 'Organization', name: 'KarawangDev', url: 'https://karawangdev.com/' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQ_ITEMS.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title="Karawang Theme — Dual-Climate Color System | KarawangDev"
+  description="Sistem warna resmi KarawangDev: Karawang: Sanggabuana (Dark · 1,291 mdpl) dan Karawang: Pakisjaya (Light · 0 mdpl) untuk VS Code, Ghostty, Neovim, Zed, dan web."
+  path="/"
+  activeNav="home"
+  structuredData={homeSchemas}
+>
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="kicker">KARAWANG COLOR SYSTEM · KARAWANGDEV</span>
+      <h1>Karawang Theme — Sanggabuana, Pakisjaya &amp; Industrial untuk Editor &amp; Terminal</h1>
+      <p class="lead">
+        Terinspirasi tiga lanskap Karawang: rimba sejuk <span class="mono">Sanggabuana (1,291 mdpl)</span>, pesisir terik <span class="mono">Pakisjaya (0 mdpl)</span>, dan baja <span class="mono">Industrial (45 mdpl)</span>. Satu sumber palet WCAG AA+, di-generate ke {THEME_PORTS.length} ekosistem developer.
+      </p>
+      <div class="hero-actions">
+        <a href="/preview" class="btn btn-primary">Buka Live Preview</a>
+        <a href="/ports" class="btn">Katalog {THEME_PORTS.length} Ports</a>
+        <a href="/docs" class="btn">Panduan Install</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="container" id="main">
+    <div class="grid-3">
+      <section class="card">
+        <h2>Tujuan</h2>
+        <p class="muted">
+          Menghadirkan identitas warna developer khas Karawang yang adem dipakai berjam-jam, dengan standar kontras WCAG AA+ terverifikasi otomatis di mode Dark maupun Light.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>Cara Penggunaan</h2>
+        <ol class="list-ol">
+          <li>Pilih port untuk <a href="/ports" class="link">VS Code, Ghostty, Neovim, atau Zed</a>.</li>
+          <li>Atau import <span class="mono">/ports/css/karawang.css</span> langsung di proyek web.</li>
+          <li>Uji kombinasi token warna di <a href="/preview" class="link">Live Preview</a>.</li>
+        </ol>
+      </section>
+
+      <section class="card">
+        <h2>Cara Kontribusi</h2>
+        <ol class="list-ol">
+          <li>Fork <a href={REPO_URL} target="_blank" rel="noopener" class="link">karawangdev/Karawang-theme</a>.</li>
+          <li>Edit sumber tunggal <span class="mono">palette/karawang.json</span> atau generator.</li>
+          <li>Jalankan <span class="mono">npm run build &amp;&amp; npm run check</span> lalu kirim PR.</li>
+        </ol>
+      </section>
+    </div>
+
+    <section class="section">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">Interactive Preview</span>
+          <h2 class="section-title">Coba Cepat Sanggabuana &amp; Pakisjaya</h2>
+          <p class="section-desc">Beralih antar mode untuk melihat preview syntax, strip ANSI terminal, dan salin token warna.</p>
+        </div>
+        <a href="/preview" class="link mono">Mode Full Preview &amp; Token →</a>
+      </div>
+      <ThemePreviewWidget />
+    </section>
+
+    <section class="section">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">Three Landscapes</span>
+          <h2 class="section-title">Tiga Varian Geografi Karawang</h2>
+          <p class="section-desc">Tanpa embel-embel generik — setiap mode membawa karakter lokasi dan cuaca nyata.</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        {VARIANTS.map((v) => (
+          <article class="card variant-card">
+            <div class="row-top">
+              <span class="badge-pill mono">{v.type.toUpperCase()} · {v.elevation}</span>
+              <span class="mono" style="font-size:0.75rem;color:var(--subtle);">{v.id}</span>
+            </div>
+            <h3>{v.displayName}</h3>
+            <p class="muted" style="font-size:0.88rem;margin:0.4rem 0 0.85rem;">{v.summary}</p>
+            <div class="chip-strip">
+              {[v.bg.base, v.bg.surface, v.fg.primary, v.accent.primary, v.accent.teal, v.accent.cyan, v.accent.gold, v.accent.coral].map((hex) => (
+                <span class="mini-swatch" style={`background:${hex};`} title={hex}></span>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">Ports</span>
+          <h2 class="section-title">Ekosistem Didukung</h2>
+          <p class="section-desc">Seluruh konfigurasi dibangun otomatis dari <span class="mono">palette/karawang.json</span> agar selalu konsisten.</p>
+        </div>
+        <a href="/ports" class="link mono">Lihat Semua {THEME_PORTS.length} Ports →</a>
+      </div>
+      <div class="grid-2">
+        {featuredPorts.map((p) => (
+          <a href={`/ports#${p.slug}`} class="card port-card">
+            <div class="row-top">
+              <span class="badge-pill mono">{p.category}</span>
+              <span class="mono format-pill">{p.badge}</span>
+            </div>
+            <h3>{p.name}</h3>
+            <p class="muted" style="font-size:0.86rem;margin-top:0.35rem;">{p.description}</p>
+            <div class="snippet-tag mono">{p.snippet}</div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="sec-head">
+        <div>
+          <h2 class="section-title">Quickstart CSS &amp; Token</h2>
+          <p class="section-desc">Gunakan CSS Custom Properties resmi untuk sinkronisasi Dark (`Sanggabuana`) &amp; Light (`Pakisjaya`).</p>
+        </div>
+        <a href="/docs" class="link mono">Panduan Lengkap Semua Editor →</a>
+      </div>
+      <pre><code>{`<link rel="stylesheet" href="https://theme.karawangdev.com/ports/css/karawang.css" />
+
+<!-- Pakisjaya (Light) default, atau tambah class="dark" / data-theme="sanggabuana" -->
+<body data-theme="sanggabuana">
+  <button style="background: var(--kd-accent-primary); color: var(--kd-fg-on-accent);">
+    KarawangDev Ready
+  </button>
+</body>`}</code></pre>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">FAQ Karawang Theme</h2>
+      <p class="section-desc">Pertanyaan umum mengenai palet warna, standar kontras, dan cara pakai.</p>
+      <div class="faq-list">
+        {FAQ_ITEMS.map((item, idx) => (
+          <details class="card faq-item" open={idx === 0}>
+            <summary>{item.q}</summary>
+            <p class="muted" style="margin-top:0.65rem;font-size:0.9rem;">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <style>
+    .hero-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-bottom: 3rem; }
+    @media (max-width: 860px) { .grid-3 { grid-template-columns: 1fr; } }
+    .card h2 { font-size: 1.05rem; margin-bottom: 0.55rem; }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+    .list-ol { padding-left: 1.15rem; color: var(--muted); font-size: 0.88rem; display: flex; flex-direction: column; gap: 0.45rem; }
+    .section { margin-bottom: 3.25rem; }
+    .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.15rem; }
+    .section-title { font-size: 1.35rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .section-desc { color: var(--muted); font-size: 0.92rem; }
+    .link { color: var(--emerald-bright); text-decoration: none; font-size: 0.85rem; }
+    .link:hover { text-decoration: underline; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+    .row-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.45rem; }
+    .badge-pill { font-size: 0.7rem; color: var(--emerald-bright); background: var(--emerald-soft); border: 1px solid rgba(16, 185, 129, 0.25); padding: 0.14rem 0.5rem; border-radius: 999px; }
+    .format-pill { font-size: 0.7rem; color: var(--muted); border: 1px solid var(--border); padding: 0.14rem 0.5rem; border-radius: 999px; }
+    .variant-card h3, .port-card h3 { font-size: 1.02rem; font-weight: 700; }
+    .chip-strip { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .mini-swatch { width: 24px; height: 24px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.16); display: inline-block; }
+    .port-card { text-decoration: none; color: inherit; display: flex; flex-direction: column; }
+    .snippet-tag { margin-top: auto; padding-top: 0.75rem; font-size: 0.74rem; color: var(--emerald-bright); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .faq-list { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1rem; }
+    .faq-item summary { cursor: pointer; font-weight: 600; font-size: 0.95rem; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+    .faq-item summary::after { content: '+'; color: var(--emerald-bright); font-family: 'JetBrains Mono', monospace; }
+    .faq-item[open] summary::after { content: '−'; }
+  </style>
+</BaseLayout>

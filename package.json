@@ -24,12 +24,25 @@
     "tailwind"
   ],
   "scripts": {
-    "build": "node scripts/build.mjs",
+    "dev": "node scripts/sync-public.mjs && astro dev",
+    "build": "node scripts/build.mjs && node scripts/sync-public.mjs && astro check && astro build",
+    "preview": "npx wrangler pages dev ./dist",
+    "deploy": "npm run build && npx wrangler pages deploy ./dist --project-name karawang-theme --branch main",
     "check": "node scripts/build.mjs --check"
   },
   "exports": {
     "./palette": "./palette/karawang.json",
     "./css": "./ports/css/karawang.css",
     "./tailwind": "./ports/tailwind/preset.js"
+  },
+  "dependencies": {
+    "astro": "^5.18.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "@astrojs/astro2tsx": "0.1.5"
   }
 }

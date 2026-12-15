@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { REPO_URL, SITE_ORIGIN } from '../data/themeCatalog';
+
+const docsSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: 'Dokumentasi Instalasi Karawang Theme',
+  url: `${SITE_ORIGIN}/docs`,
+  author: { '@type': 'Organization', name: 'KarawangDev', url: 'https://karawangdev.com/' },
+};
+---
+
+<BaseLayout
+  title="Dokumentasi & Panduan Install | Karawang Theme"
+  description="Panduan instalasi Karawang: Sanggabuana & Karawang: Pakisjaya di VS Code, Cursor, Ghostty, Neovim, Zed, WezTerm, Kitty, Alacritty, dan proyek web CSS/Tailwind."
+  path="/docs"
+  activeNav="docs"
+  breadcrumbs={[{ name: 'Docs' }]}
+  structuredData={docsSchema}
+>
+  <main class="container" id="main" style="max-width: 960px;">
+    <span class="kicker">Installation &amp; Specs</span>
+    <h1>Dokumentasi Karawang Theme</h1>
+    <p class="lead">
+      Clone <span class="mono" style="color:var(--emerald-bright)">{REPO_URL}</span> atau unduh file konfigurasi per port lalu ikuti panduan sesuai tool pilihanmu.
+    </p>
+
+    <div class="grid-info">
+      <div class="card">
+        <p class="lbl mono">VARIAN RESMI</p>
+        <p class="mono ep-text">Karawang: Sanggabuana (Dark · 1,291 mdpl)</p>
+        <p class="mono ep-text">Karawang: Pakisjaya (Light · 0 mdpl)</p>
+      </div>
+      <div class="card">
+        <p class="lbl mono">STANDAR KONTRAS</p>
+        <p style="font-size:0.9rem;color:var(--muted);margin-top:0.35rem;">
+          Lolos audit WCAG 2.1 otomatis (<span class="mono">npm run check</span>): teks utama &gt;= 15.9:1, aksen &amp; komentar &gt;= 4.6:1.
+        </p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 1.5rem;">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="vscode" type="button">VS Code / Cursor</button>
+        <button class="tab-btn" data-tab="ghostty" type="button">Ghostty</button>
+        <button class="tab-btn" data-tab="neovim" type="button">Neovim (lazy.nvim)</button>
+        <button class="tab-btn" data-tab="zed" type="button">Zed</button>
+        <button class="tab-btn" data-tab="web" type="button">CSS &amp; Tailwind</button>
+      </div>
+      <pre><code id="codeBlock"></code></pre>
+    </div>
+  </main>
+
+  <script>
+    const SNIPPETS: Record<string, string> = {
+      vscode: `git clone https://github.com/karawangdev/Karawang-theme.git
+ln -s "$(pwd)/Karawang-theme/ports/vscode" ~/.vscode/extensions/karawangdev.karawang-theme-1.0.0
+# Untuk Cursor:
+ln -s "$(pwd)/Karawang-theme/ports/vscode" ~/.cursor/extensions/karawangdev.karawang-theme-1.0.0
+
+# Reload editor -> Cmd/Ctrl+K Cmd/Ctrl+T -> pilih "Karawang: Sanggabuana" atau "Karawang: Pakisjaya"`,
+      ghostty: `mkdir -p ~/.config/ghostty/themes
+cp Karawang-theme/ports/ghostty/karawang-* ~/.config/ghostty/themes/
+
+# Tambahkan ke ~/.config/ghostty/config:
+theme = dark:karawang-sanggabuana,light:karawang-pakisjaya`,
+      neovim: `-- Tambahkan di plugin spec lazy.nvim:
+{
+  "karawangdev/Karawang-theme",
+  name = "karawang",
+  lazy = false,
+  priority = 1000,
+  config = function(plugin)
+    vim.opt.rtp:append(plugin.dir .. "/ports/neovim")
+    vim.cmd.colorscheme("karawang-sanggabuana") -- atau "karawang-pakisjaya"
+  end,
+}`,
+      zed: `mkdir -p ~/.config/zed/themes
+cp Karawang-theme/ports/zed/themes/karawang.json ~/.config/zed/themes/karawang.json
+
+# Buka Command Palette -> "theme selector: toggle"
+# Pilih "Karawang: Sanggabuana" atau "Karawang: Pakisjaya"`,
+      web: `<!-- 1. Muat CSS tokens resmi -->
+<link rel="stylesheet" href="https://theme.karawangdev.com/ports/css/karawang.css" />
+
+/* 2. Pakai di stylesheet aplikasi */
+body {
+  background: var(--kd-bg-base);
+  color: var(--kd-fg-primary);
+}
+
+/* 3. Atau pasang di tailwind.config.mjs */
+import karawangPreset from "@karawangdev/karawang-theme/tailwind";
+export default { presets: [karawangPreset] };`,
+    };
+
+    const codeBlock = document.getElementById('codeBlock');
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    if (codeBlock) codeBlock.textContent = SNIPPETS.vscode;
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-tab') || 'vscode';
+        tabBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (codeBlock && SNIPPETS[key]) codeBlock.textContent = SNIPPETS[key];
+      });
+    });
+  </script>
+
+  <style>
+    .grid-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+    .lbl { font-size: 0.72rem; color: var(--emerald-bright); letter-spacing: 0.06em; }
+    .ep-text { font-size: 0.86rem; margin-top: 0.35rem; color: var(--text); }
+    .tabs { display: flex; gap: 0.5rem; margin-bottom: 0.85rem; flex-wrap: wrap; }
+    .tab-btn {
+      background: #09090b;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.38rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .tab-btn.active, .tab-btn:hover { border-color: var(--emerald); color: var(--text); background: var(--emerald-soft); }
+  </style>
+</BaseLayout>

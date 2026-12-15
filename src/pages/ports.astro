@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { REPO_URL, SITE_ORIGIN, THEME_PORTS } from '../data/themeCatalog';
+
+const portsSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Katalog Ports Karawang Theme',
+  url: `${SITE_ORIGIN}/ports`,
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: THEME_PORTS.length,
+    itemListElement: THEME_PORTS.map((p, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: p.name,
+      url: `${SITE_ORIGIN}/ports#${p.slug}`,
+    })),
+  },
+};
+---
+
+<BaseLayout
+  title="Katalog 10 Ports Editor, Terminal & Web | Karawang Theme"
+  description="Unduh dan pasang tema Karawang: Sanggabuana dan Pakisjaya untuk VS Code, Cursor, Ghostty, Kitty, Alacritty, WezTerm, Windows Terminal, Neovim, Zed, Shiki, CSS, dan Tailwind."
+  path="/ports"
+  activeNav="ports"
+  breadcrumbs={[{ name: 'Ports' }]}
+  structuredData={portsSchema}
+>
+  <main class="container" id="main">
+    <span class="kicker">Generated from Single Source · {THEME_PORTS.length} Ports</span>
+    <h1>Daftar Ports Resmi</h1>
+    <p class="lead">
+      Setiap file konfigurasi di bawah ini di-generate otomatis dari <span class="mono" style="color:var(--emerald-bright);">palette/karawang.json</span> dan dapat diunduh langsung atau diakses via repo GitHub.
+    </p>
+
+    <div class="ports-grid">
+      {THEME_PORTS.map((p) => (
+        <article id={p.slug} class="card port-detail">
+          <div class="top-row">
+            <span class="badge-pill mono">{p.category}</span>
+            <span class="badge-sub mono">{p.badge}</span>
+          </div>
+          <h2>{p.name}</h2>
+          <p class="desc">{p.description}</p>
+          <p class="hint">{p.installHint}</p>
+          <pre class="mini-pre"><code>{p.snippet}</code></pre>
+          <div class="actions">
+            {p.files.map((f) => (
+              <a href={f.href} download class="btn" style="padding:0.42rem 0.8rem;font-size:0.8rem;">
+                &darr; {f.label}
+              </a>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="card" style="margin-top:2rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;">
+      <div>
+        <strong>Butuh bundel lengkap semua port sekaligus?</strong>
+        <p style="color:var(--muted);font-size:0.88rem;margin-top:0.2rem;">Clone repository resmi Karawang Theme langsung dari GitHub.</p>
+      </div>
+      <a href={REPO_URL} target="_blank" rel="noopener" class="btn btn-primary">Buka GitHub Repository &rarr;</a>
+    </div>
+  </main>
+
+  <style>
+    .ports-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 1.25rem; }
+    .port-detail { display: flex; flex-direction: column; gap: 0.65rem; }
+    .top-row { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .badge-pill { font-size: 0.72rem; color: var(--emerald-bright); background: var(--emerald-soft); padding: 0.2rem 0.55rem; border-radius: 6px; }
+    .badge-sub { font-size: 0.72rem; color: var(--muted); }
+    h2 { font-size: 1.15rem; font-weight: 700; }
+    .desc { font-size: 0.9rem; color: var(--muted); }
+    .hint { font-size: 0.82rem; color: var(--text); }
+    .mini-pre { padding: 0.65rem 0.8rem; font-size: 0.76rem; }
+    .actions { display: flex; gap: 0.5rem; margin-top: auto; padding-top: 0.35rem; flex-wrap: wrap; }
+  </style>
+</BaseLayout>

@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ThemePreviewWidget from '../components/ThemePreviewWidget.astro';
+import { SITE_ORIGIN, VARIANTS } from '../data/themeCatalog';
+
+const [darkV, lightV, indV] = VARIANTS;
+
+const tokenRows = [
+  ['bg.void', '--kd-bg-void', darkV.bg.void, lightV.bg.void, indV.bg.void, 'Titlebar, activity bar, status bar'],
+  ['bg.base', '--kd-bg-base', darkV.bg.base, lightV.bg.base, indV.bg.base, 'Editor & terminal background'],
+  ['bg.surface', '--kd-bg-surface', darkV.bg.surface, lightV.bg.surface, indV.bg.surface, 'Cards, sidebars, float panels'],
+  ['bg.elevated', '--kd-bg-elevated', darkV.bg.elevated, lightV.bg.elevated, indV.bg.elevated, 'Active line, hover surface'],
+  ['bg.highlight', '--kd-bg-highlight', darkV.bg.highlight, lightV.bg.highlight, indV.bg.highlight, 'Selection & active row'],
+  ['fg.primary', '--kd-fg-primary', darkV.fg.primary, lightV.fg.primary, indV.fg.primary, 'Primary text & identifiers'],
+  ['fg.secondary', '--kd-fg-secondary', darkV.fg.secondary, lightV.fg.secondary, indV.fg.secondary, 'Parameters & properties'],
+  ['fg.muted', '--kd-fg-muted', darkV.fg.muted, lightV.fg.muted, indV.fg.muted, 'Comments & secondary UI'],
+  ['accent.primary', '--kd-accent-primary', darkV.accent.primary, lightV.accent.primary, indV.accent.primary, 'Brand highlight & cursor'],
+  ['accent.teal', '--kd-accent-teal', darkV.accent.teal, lightV.accent.teal, indV.accent.teal, 'Functions, methods & regex'],
+  ['accent.cyan', '--kd-accent-cyan', darkV.accent.cyan, lightV.accent.cyan, indV.accent.cyan, 'Types, classes & URLs'],
+  ['accent.gold', '--kd-accent-gold', darkV.accent.gold, lightV.accent.gold, indV.accent.gold, 'Numbers, constants & warnings'],
+  ['accent.coral', '--kd-accent-coral', darkV.accent.coral, lightV.accent.coral, indV.accent.coral, 'Keywords, tags & errors'],
+  ['accent.violet', '--kd-accent-violet', darkV.accent.violet, lightV.accent.violet, indV.accent.violet, 'Operators & special tokens'],
+  ['accent.sage', '--kd-accent-sage', darkV.accent.sage, lightV.accent.sage, indV.accent.sage, 'Strings & success badges'],
+];
+---
+
+<BaseLayout
+  title="Live Preview & Token Palet | Karawang Theme"
+  description="Uji coba visual Karawang: Sanggabuana (Dark), Karawang: Pakisjaya (Light), dan Karawang: Industrial (Dark) lengkap dengan token hex dan CSS."
+  path="/preview"
+  activeNav="preview"
+  breadcrumbs={[{ name: 'Live Preview' }]}
+  structuredData={{
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Karawang Theme Live Preview',
+    url: `${SITE_ORIGIN}/preview`,
+    applicationCategory: 'DeveloperApplication',
+    isAccessibleForFree: true,
+  }}
+>
+  <main class="container" id="main">
+    <span class="kicker">Interactive Preview &amp; Tokens</span>
+    <h1>Live Preview Tiga Varian Karawang</h1>
+    <p class="lead">
+      Ganti varian di bawah untuk membandingkan suasana pegunungan selatan, pesisir utara, dan zona industri Karawang, lalu salin token hex atau variabel CSS-nya.
+    </p>
+
+    <ThemePreviewWidget />
+
+    <section style="margin-top:2.75rem;">
+      <h2 style="font-size:1.25rem;margin-bottom:0.35rem;">Matriks Token Resmi (<span class="mono">palette/karawang.json</span>)</h2>
+      <p style="color:var(--muted);font-size:0.9rem;margin-bottom:1rem;">
+        Semua warna diverifikasi kontrasnya oleh <span class="mono">scripts/build.mjs --check</span>.
+      </p>
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Token</th>
+              <th>CSS Variable</th>
+              <th>Sanggabuana</th>
+              <th>Pakisjaya</th>
+              <th>Industrial</th>
+              <th>Kegunaan</th>
+            </tr>
+          </thead>
+          <tbody>
+            {tokenRows.map(([token, cssVar, darkHex, lightHex, indHex, role]) => (
+              <tr>
+                <td class="mono">{token}</td>
+                <td class="mono" style="color:var(--emerald-bright);">{cssVar}</td>
+                <td>
+                  <span class="cell-hex mono">
+                    <span class="box" style={`background:${darkHex};`}></span>
+                    {darkHex}
+                  </span>
+                </td>
+                <td>
+                  <span class="cell-hex mono">
+                    <span class="box" style={`background:${lightHex};`}></span>
+                    {lightHex}
+                  </span>
+                </td>
+                <td>
+                  <span class="cell-hex mono">
+                    <span class="box" style={`background:${indHex};`}></span>
+                    {indHex}
+                  </span>
+                </td>
+                <td style="color:var(--muted);">{role}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <style>
+    .table-wrap { padding: 0; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid var(--border); }
+    th { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); background: rgba(255,255,255,0.02); }
+    tr:last-child td { border-bottom: none; }
+    .cell-hex { display: inline-flex; align-items: center; gap: 0.45rem; }
+    .box { width: 14px; height: 14px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.2); display: inline-block; }
+  </style>
+</BaseLayout>

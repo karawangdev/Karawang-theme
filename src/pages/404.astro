@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="404 — Halaman Tidak Ditemukan | Karawang Theme"
+  description="Halaman yang kamu cari tidak tersedia di theme.karawangdev.com."
+  path="/404"
+>
+  <main class="container" id="main" style="text-align:center;padding:5rem 1.5rem;">
+    <span class="kicker">404 Not Found</span>
+    <h1 style="margin:0 auto 0.9rem;">Halaman Tidak Ditemukan</h1>
+    <p class="lead" style="margin:0 auto 1.5rem;">
+      Cek kembali URL atau kembali ke katalog utama Karawang Theme.
+    </p>
+    <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;">
+      <a href="/" class="btn btn-primary">Kembali ke Beranda</a>
+      <a href="/ports" class="btn">Lihat Semua Ports</a>
+    </div>
+  </main>
+</BaseLayout>

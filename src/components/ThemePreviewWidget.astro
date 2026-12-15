@@ -1,0 +1,357 @@
+---
+import { VARIANTS } from '../data/themeCatalog';
+
+const [darkVariant, lightVariant, industrialVariant] = VARIANTS;
+---
+
+<div class="card theme-widget" id="theme-widget" data-active="sanggabuana">
+  <div class="tw-top">
+    <div class="tw-tabs" role="tablist" aria-label="Pilih varian tema">
+      <button type="button" class="tw-tab active" data-variant="sanggabuana" role="tab" aria-selected="true">
+        <span class="dot" style={`background:${darkVariant.accent.primary};`}></span>
+        Karawang: Sanggabuana <span class="mono tag-alt">1,291 mdpl · Dark</span>
+      </button>
+      <button type="button" class="tw-tab" data-variant="pakisjaya" role="tab" aria-selected="false">
+        <span class="dot" style={`background:${lightVariant.accent.primary};`}></span>
+        Karawang: Pakisjaya <span class="mono tag-alt">0 mdpl · Light</span>
+      </button>
+      <button type="button" class="tw-tab" data-variant="industrial" role="tab" aria-selected="false">
+        <span class="dot" style={`background:${industrialVariant.accent.primary};`}></span>
+        Karawang: Industrial <span class="mono tag-alt">45 mdpl · Dark</span>
+      </button>
+    </div>
+    <span class="tw-status mono" id="tw-copy-status">Klik swatch warna untuk salin hex</span>
+  </div>
+
+  <div class="tw-grid">
+    <div class="tw-visual">
+      <img
+        id="tw-artwork"
+        src={darkVariant.artwork}
+        alt="Ilustrasi Karawang: Sanggabuana"
+        width="1344"
+        height="756"
+        loading="lazy"
+      />
+      <div class="tw-meta">
+        <div>
+          <strong id="tw-title">{darkVariant.displayName}</strong>
+          <p id="tw-meta-sub" class="mono">{darkVariant.region} · {darkVariant.weather}</p>
+        </div>
+        <span class="tw-badge mono" id="tw-elev">{darkVariant.elevation}</span>
+      </div>
+    </div>
+
+    <div class="tw-editor" id="tw-editor" style={`background:${darkVariant.bg.base};border-color:${darkVariant.border.strong};color:${darkVariant.fg.primary};`}>
+      <div class="tw-editor-bar" id="tw-editor-bar" style={`background:${darkVariant.bg.void};border-bottom-color:${darkVariant.border.subtle};`}>
+        <div class="tw-dots">
+          <span style={`background:${darkVariant.accent.coral};`}></span>
+          <span style={`background:${darkVariant.accent.gold};`}></span>
+          <span style={`background:${darkVariant.accent.primary};`}></span>
+        </div>
+        <span class="mono" style="font-size:0.74rem;opacity:0.85;">karawang.config.ts</span>
+        <span class="mono" id="tw-mode-pill" style={`font-size:0.68rem;padding:0.12rem 0.45rem;border-radius:999px;background:${darkVariant.accent.deep};color:${darkVariant.fg.onAccent};font-weight:700;`}>DARK</span>
+      </div>
+      <div class="tw-code-wrap mono" id="tw-code"></div>
+      <div class="tw-term" id="tw-term" style={`background:${darkVariant.bg.surface};border-top-color:${darkVariant.border.subtle};`}>
+        <div class="tw-ansi-strip" id="tw-ansi-strip"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tw-swatches" id="tw-swatches"></div>
+</div>
+
+<script define:vars={{ variantsData: VARIANTS }}>
+  const dataById = Object.fromEntries(variantsData.map((v) => [v.name.toLowerCase(), v]));
+  const root = document.getElementById('theme-widget');
+  const artwork = document.getElementById('tw-artwork');
+  const titleEl = document.getElementById('tw-title');
+  const subEl = document.getElementById('tw-meta-sub');
+  const elevEl = document.getElementById('tw-elev');
+  const editorEl = document.getElementById('tw-editor');
+  const barEl = document.getElementById('tw-editor-bar');
+  const pillEl = document.getElementById('tw-mode-pill');
+  const codeEl = document.getElementById('tw-code');
+  const termEl = document.getElementById('tw-term');
+  const ansiEl = document.getElementById('tw-ansi-strip');
+  const swatchesEl = document.getElementById('tw-swatches');
+  const statusEl = document.getElementById('tw-copy-status');
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function renderVariant(key) {
+    const v = dataById[key] || dataById.sanggabuana;
+    if (!v || !root) return;
+    root.dataset.active = key;
+
+    document.querySelectorAll('.tw-tab').forEach((btn) => {
+      const active = btn.getAttribute('data-variant') === key;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+
+    if (artwork) {
+      artwork.setAttribute('src', v.artwork);
+      artwork.setAttribute('alt', `Ilustrasi ${v.displayName}`);
+    }
+    if (titleEl) titleEl.textContent = v.displayName;
+    if (subEl) subEl.textContent = `${v.region} · ${v.weather}`;
+    if (elevEl) elevEl.textContent = v.elevation;
+
+    if (editorEl) {
+      editorEl.style.background = v.bg.base;
+      editorEl.style.borderColor = v.border.strong;
+      editorEl.style.color = v.fg.primary;
+    }
+    if (barEl) {
+      barEl.style.background = v.bg.void;
+      barEl.style.borderBottomColor = v.border.subtle;
+    }
+    if (pillEl) {
+      pillEl.textContent = v.type.toUpperCase();
+      pillEl.style.background = v.accent.deep;
+      pillEl.style.color = v.fg.onAccent;
+    }
+    if (termEl) {
+      termEl.style.background = v.bg.surface;
+      termEl.style.borderTopColor = v.border.subtle;
+    }
+
+    if (codeEl) {
+      const lines = [
+        `<span style="color:${v.fg.muted};font-style:italic;">// ${esc(v.displayName)} (${esc(v.elevation)})</span>`,
+        `<span style="color:${v.accent.coral};">import</span> { <span style="color:${v.accent.cyan};">defineTheme</span> } <span style="color:${v.accent.coral};">from</span> <span style="color:${v.accent.sage};">"@karawangdev/theme"</span><span style="color:${v.fg.muted};">;</span>`,
+        ``,
+        `<span style="color:${v.accent.coral};">export const</span> <span style="color:${v.accent.cyan};">karawang</span> <span style="color:${v.accent.violet};">=</span> <span style="color:${v.accent.teal};">defineTheme</span>({`,
+        `  <span style="color:${v.fg.secondary};">variant</span>: <span style="color:${v.accent.sage};">"${esc(v.name.toLowerCase())}"</span>,`,
+        `  <span style="color:${v.fg.secondary};">elevationMeters</span>: <span style="color:${v.accent.gold};">${v.name === 'Sanggabuana' ? '1291' : v.name === 'Industrial' ? '45' : '0'}</span>,`,
+        `  <span style="color:${v.fg.secondary};">wcagVerified</span>: <span style="color:${v.accent.gold};">true</span>,`,
+        `})<span style="color:${v.fg.muted};">;</span>`,
+      ];
+      codeEl.innerHTML = lines
+        .map(
+          (line, idx) =>
+            `<div class="tw-line"><span class="tw-ln" style="color:${v.fg.subtle};">${idx + 1}</span><span>${line || '&nbsp;'}</span></div>`
+        )
+        .join('');
+    }
+
+    if (ansiEl) {
+      const ansiTokens = [
+        ['blk', v.ansi.black],
+        ['red', v.ansi.red],
+        ['grn', v.ansi.green],
+        ['ylw', v.ansi.yellow],
+        ['blu', v.ansi.blue],
+        ['mag', v.ansi.magenta],
+        ['cyn', v.ansi.cyan],
+        ['wht', v.ansi.white],
+      ];
+      ansiEl.innerHTML =
+        `<span style="color:${v.fg.muted};font-size:0.72rem;margin-right:0.4rem;">ANSI:</span>` +
+        ansiTokens
+          .map(
+            ([label, hex]) =>
+              `<span class="ansi-chip" style="background:${hex};color:${v.type === 'dark' && label === 'blk' ? v.fg.primary : '#090E0C'};">${label}</span>`
+          )
+          .join('');
+    }
+
+    if (swatchesEl) {
+      const isDark = v.type === 'dark';
+      const accentLabel =
+        v.name === 'Sanggabuana' ? 'Rimba' : v.name === 'Industrial' ? 'Natrium' : 'Padi';
+      const tokens = [
+        ['Canvas', '--kd-bg-base', v.bg.base],
+        ['Surface', '--kd-bg-surface', v.bg.surface],
+        ['Text', '--kd-fg-primary', v.fg.primary],
+        [accentLabel, '--kd-accent-primary', v.accent.primary],
+        [isDark ? 'Curug' : 'Muara', '--kd-accent-teal', v.accent.teal],
+        [isDark ? 'Embun' : 'Laut', '--kd-accent-cyan', v.accent.cyan],
+        [isDark ? 'Lentera' : 'Terik', '--kd-accent-gold', v.accent.gold],
+        [isDark ? 'Terakota' : 'Tambak', '--kd-accent-coral', v.accent.coral],
+        ['Senja', '--kd-accent-violet', v.accent.violet],
+        ['Lumut', '--kd-accent-sage', v.accent.sage],
+      ];
+      swatchesEl.innerHTML = tokens
+        .map(
+          ([label, cssVar, hex]) => `
+        <button type="button" class="swatch-btn" data-copy="${hex}" title="Salin ${hex} (${cssVar})">
+          <span class="swatch-color" style="background:${hex};border-color:${v.border.strong};"></span>
+          <span class="swatch-meta">
+            <strong>${label}</strong>
+            <span class="mono">${hex}</span>
+          </span>
+        </button>`
+        )
+        .join('');
+
+      swatchesEl.querySelectorAll('.swatch-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const val = btn.getAttribute('data-copy');
+          if (!val) return;
+          try {
+            await navigator.clipboard.writeText(val);
+            if (statusEl) statusEl.textContent = `Tersalin: ${val}`;
+          } catch {
+            if (statusEl) statusEl.textContent = `Kode hex: ${val}`;
+          }
+        });
+      });
+    }
+  }
+
+  document.querySelectorAll('.tw-tab').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const v = btn.getAttribute('data-variant');
+      if (v) renderVariant(v);
+    });
+  });
+
+  renderVariant('sanggabuana');
+</script>
+
+<style>
+  .tw-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+  .tw-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .tw-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #09090b;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 0.45rem 0.85rem;
+    border-radius: 10px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  .tw-tab .dot { width: 9px; height: 9px; border-radius: 999px; }
+  .tw-tab .tag-alt { font-size: 0.72rem; opacity: 0.8; }
+  .tw-tab.active, .tw-tab:hover {
+    border-color: var(--emerald);
+    color: var(--text);
+    background: var(--emerald-soft);
+  }
+  .tw-status { font-size: 0.76rem; color: var(--emerald-bright); }
+  .tw-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  @media (max-width: 860px) {
+    .tw-grid { grid-template-columns: 1fr; }
+  }
+  .tw-visual {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #09090b;
+    display: flex;
+    flex-direction: column;
+  }
+  .tw-visual img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+  }
+  .tw-meta {
+    padding: 0.85rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .tw-meta strong { font-size: 0.92rem; display: block; }
+  .tw-meta p { font-size: 0.75rem; color: var(--muted); margin-top: 0.15rem; }
+  .tw-badge {
+    font-size: 0.72rem;
+    color: var(--emerald-bright);
+    background: var(--emerald-soft);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .tw-editor {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .tw-editor-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.6rem 0.9rem;
+    border-bottom: 1px solid transparent;
+  }
+  .tw-dots { display: flex; gap: 0.35rem; }
+  .tw-dots span { width: 9px; height: 9px; border-radius: 999px; display: inline-block; }
+  .tw-code-wrap {
+    padding: 1rem;
+    font-size: 0.8rem;
+    line-height: 1.65;
+    overflow-x: auto;
+    flex: 1;
+  }
+  .tw-line { display: flex; gap: 0.9rem; white-space: pre; }
+  .tw-ln { width: 1.2rem; text-align: right; user-select: none; }
+  .tw-term { padding: 0.65rem 1rem; border-top: 1px solid transparent; }
+  .tw-ansi-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+  :global(.ansi-chip) {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 0.1rem 0.42rem;
+    border-radius: 5px;
+  }
+  .tw-swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    gap: 0.6rem;
+    margin-top: 1rem;
+  }
+  :global(.swatch-btn) {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.48rem 0.6rem;
+    border-radius: 10px;
+    background: #09090b;
+    border: 1px solid var(--border);
+    color: var(--text);
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    transition: border-color 0.15s ease;
+  }
+  :global(.swatch-btn:hover) { border-color: var(--emerald); }
+  :global(.swatch-color) {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    border: 1px solid;
+    flex-shrink: 0;
+  }
+  :global(.swatch-meta) { display: flex; flex-direction: column; min-width: 0; }
+  :global(.swatch-meta strong) { font-size: 0.78rem; font-weight: 600; }
+  :global(.swatch-meta span) { font-size: 0.7rem; color: var(--muted); }
+</style>

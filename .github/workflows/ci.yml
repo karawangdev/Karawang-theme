@@ -1,4 +1,4 @@
-name: Verify Theme Build
+name: Verify & Build Theme Portal
 
 on:
   push:
@@ -13,4 +13,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+          cache: npm
+      - run: npm ci
       - run: npm run check
+      - run: npm run build
