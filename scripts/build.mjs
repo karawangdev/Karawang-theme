@@ -939,10 +939,11 @@ function renderCardSvg(v, xOffset) {
 }
 
 function generatePreviewSvg(palette) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1048" height="396" viewBox="0 0 1048 396" fill="none">
-  <rect width="1048" height="396" rx="20" fill="#121816"/>
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1564" height="396" viewBox="0 0 1564 396" fill="none">
+  <rect width="1564" height="396" rx="20" fill="#121816"/>
   ${renderCardSvg(palette.variants.sanggabuana, 16)}
   ${renderCardSvg(palette.variants.pakisjaya, 532)}
+  ${renderCardSvg(palette.variants.industrial, 1048)}
 </svg>
 `;
 }

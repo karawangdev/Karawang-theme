@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1048" height="396" viewBox="0 0 1048 396" fill="none">
-  <rect width="1048" height="396" rx="20" fill="#121816"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1564" height="396" viewBox="0 0 1564 396" fill="none">
+  <rect width="1564" height="396" rx="20" fill="#121816"/>
   
   <rect x="16" y="20" width="500" height="356" rx="16" fill="#090E0C" stroke="#2C4137" stroke-width="1.5"/>
   <rect x="32" y="36" width="468" height="34" rx="10" fill="#101714" stroke="#1C2A23"/>
@@ -98,4 +98,53 @@
   <rect x="904" y="306" width="26" height="26" rx="6" fill="#6D28D9" stroke="#C8C3B4" stroke-width="1"/>
   <text x="938" y="318" fill="#161B18" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">Senja</text>
   <text x="938" y="330" fill="#56665E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">#6D28D9</text>
+  
+  <rect x="1048" y="20" width="500" height="356" rx="16" fill="#1E242B" stroke="#475464" stroke-width="1.5"/>
+  <rect x="1064" y="36" width="468" height="34" rx="10" fill="#252C35" stroke="#323B46"/>
+  <circle cx="1082" cy="53" r="5" fill="#E87A64"/>
+  <circle cx="1098" cy="53" r="5" fill="#E5B567"/>
+  <circle cx="1114" cy="53" r="5" fill="#E5A952"/>
+  <text x="1134" y="57" fill="#DCE3EA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700">Karawang: Industrial</text>
+  <text x="1516" y="57" text-anchor="end" fill="#E5A952" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">45 mdpl</text>
+
+  <text x="1072" y="94" fill="#8896A4" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Karawang Tengah (Zona Industri) · Senja Baja, Kabut Fajar &amp; Lampu Pabrik</text>
+
+  <rect x="1064" y="108" width="468" height="134" rx="10" fill="#252C35" stroke="#323B46"/>
+  <text x="1078" y="132" fill="#8896A4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-style="italic">// Karawang dual-climate dev token preview</text>
+  <text x="1078" y="154" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">
+    <tspan fill="#E87A64">export const </tspan><tspan fill="#56B6C2">climate</tspan><tspan fill="#B49BF5"> = </tspan><tspan fill="#86EFAC">&quot;industrial&quot;</tspan><tspan fill="#8896A4">;</tspan>
+  </text>
+  <text x="1078" y="176" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">
+    <tspan fill="#E87A64">const </tspan><tspan fill="#DCE3EA">elevationM</tspan><tspan fill="#B49BF5"> = </tspan><tspan fill="#E5B567">0</tspan><tspan fill="#8896A4">;</tspan>
+  </text>
+  <text x="1078" y="198" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">
+    <tspan fill="#E87A64">return </tspan><tspan fill="#34D399">shipFeature</tspan><tspan fill="#B2BEC9">({ region: </tspan><tspan fill="#86EFAC">&quot;Karawang&quot;</tspan><tspan fill="#B2BEC9"> });</tspan>
+  </text>
+  <rect x="1078" y="212" width="108" height="18" rx="9" fill="#C88A32"/>
+  <text x="1132" y="224" text-anchor="middle" fill="#14181D" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">DARK READY</text>
+  
+  <rect x="1072" y="258" width="26" height="26" rx="6" fill="#1E242B" stroke="#475464" stroke-width="1"/>
+  <text x="1106" y="270" fill="#DCE3EA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">Canvas</text>
+  <text x="1106" y="282" fill="#8896A4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">#1E242B</text>
+  <rect x="1188" y="258" width="26" height="26" rx="6" fill="#252C35" stroke="#475464" stroke-width="1"/>
+  <text x="1222" y="270" fill="#DCE3EA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">Surface</text>
+  <text x="1222" y="282" fill="#8896A4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">#252C35</text>
+  <rect x="1304" y="258" width="26" height="26" rx="6" fill="#E5A952" stroke="#475464" stroke-width="1"/>
+  <text x="1338" y="270" fill="#DCE3EA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">Rimba</text>
+  <text x="1338" y="282" fill="#8896A4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">#E5A952</text>
+  <rect x="1420" y="258" width="26" height="26" rx="6" fill="#34D399" stroke="#475464" stroke-width="1"/>
+  <text x="1454" y="270" fill="#DCE3EA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">Curug</text>
+  <text x="1454" y="282" fill="#8896A4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">#34D399</text>
+  <rect x="1072" y="306" width="26" height="26" rx="6" fill="#56B6C2" stroke="#475464" stroke-width="1"/>
+  <text x="1106" y="318" fill="#DCE3EA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">Embun</text>
+  <text x="1106" y="330" fill="#8896A4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">#56B6C2</text>
+  <rect x="1188" y="306" width="26" height="26" rx="6" fill="#E5B567" stroke="#475464" stroke-width="1"/>
+  <text x="1222" y="318" fill="#DCE3EA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">Lentera</text>
+  <text x="1222" y="330" fill="#8896A4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">#E5B567</text>
+  <rect x="1304" y="306" width="26" height="26" rx="6" fill="#E87A64" stroke="#475464" stroke-width="1"/>
+  <text x="1338" y="318" fill="#DCE3EA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">Terakota</text>
+  <text x="1338" y="330" fill="#8896A4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">#E87A64</text>
+  <rect x="1420" y="306" width="26" height="26" rx="6" fill="#B49BF5" stroke="#475464" stroke-width="1"/>
+  <text x="1454" y="318" fill="#DCE3EA" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">Senja</text>
+  <text x="1454" y="330" fill="#8896A4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">#B49BF5</text>
 </svg>
