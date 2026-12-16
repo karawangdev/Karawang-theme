@@ -144,7 +144,7 @@ export default {
                               "blue": "#0369A1",
                               "magenta": "#6D28D9",
                               "cyan": "#0F766E",
-                              "white": "#DCE0DC",
+                              "white": "#36413B",
                               "brightBlack": "#56665E",
                               "brightRed": "#D14635",
                               "brightGreen": "#059669",
@@ -152,7 +152,7 @@ export default {
                               "brightBlue": "#0284C7",
                               "brightMagenta": "#7C3AED",
                               "brightCyan": "#0D9488",
-                              "brightWhite": "#F7F5EE"
+                              "brightWhite": "#56665E"
                     }
           },
         },
